@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="長安愛相簿活動相簿展示櫃公開唯讀快照：15 本活動相簿，封面優先顯示學生活動照片，點相簿連到 Google Drive 資料夾。" />
+    <meta name="description" content="長安國小雲端相簿：15 本活動相簿，點相簿連到 Google Drive 資料夾。" />
     <link rel="icon" href="data:," />
-    <title>活動相簿展示櫃｜公開唯讀快照</title>
+    <title>長安國小雲端相簿</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
@@ -106,21 +106,15 @@
       }
       .layout-toggle button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
       .layout-toggle svg { width: 1.25rem; height: 1.25rem; }
-      .snapshot-pill {
+      .site-name-pill {
         height: 2.75rem; display: inline-flex; align-items: center; gap: 0.375rem;
         border-radius: 999px; background: var(--accent-deep); color: #fff;
         padding: 0 1rem; font-size: 0.875rem; font-weight: 700; box-shadow: var(--shadow);
         white-space: nowrap;
       }
-      .snapshot-pill svg { width: 1rem; height: 1rem; }
+      .site-name-pill svg { width: 1rem; height: 1rem; }
 
       main { margin: 0 auto; max-width: 72rem; padding: 0 1rem 4rem; }
-      .status-line {
-        display: flex; flex-wrap: wrap; column-gap: 0.75rem; row-gap: 0.25rem;
-        padding-top: 0.75rem; font-size: 0.8125rem; color: var(--dim);
-      }
-      .status-line strong { color: var(--accent); font-weight: 700; }
-
       section.block { padding-top: 1.25rem; }
       .section-title { display: flex; align-items: flex-end; gap: 0.625rem; margin-bottom: 0.75rem; }
       .section-title .badge-icon {
@@ -211,7 +205,7 @@
     </style>
   </head>
   <body>
-    <h1 class="sr-only">活動相簿展示櫃公開唯讀快照</h1>
+    <h1 class="sr-only">長安國小雲端相簿</h1>
     <header class="toolbar">
       <div class="toolbar-inner">
         <label class="search-wrap" id="searchWrap">
@@ -237,20 +231,14 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
           </button>
         </div>
-        <span class="snapshot-pill">
+        <span class="site-name-pill">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          公開唯讀快照
+          長安國小雲端相簿
         </span>
       </div>
     </header>
 
     <main>
-      <div class="status-line" role="status">
-        <span><strong>公開唯讀快照</strong>・快照時間 2026年12月20日 22:10</span>
-        <span>活動相簿 15 本・封面優先顯示學生活動照片</span>
-        <span>相簿點開連到 Google Drive 資料夾</span>
-      </div>
-
       <section class="block fade-in" aria-label="活動相簿" id="albumSection">
         <div class="section-title">
           <span class="badge-icon">
@@ -268,7 +256,7 @@
       <p class="empty-note" id="emptyNote" hidden></p>
 
       <footer>
-        相簿來自 Google Drive「長安愛相簿」，封面優先顯示學生活動照片。這是公開唯讀快照，不會自動更新；<br />
+        相簿來自 Google Drive「長安愛相簿」。<br />
         點相簿在 Drive 開啟資料夾看完整內容。
       </footer>
     </main>
@@ -333,7 +321,7 @@
 
         document.getElementById("albumSub").textContent = searching
           ? "符合「" + state.query.trim() + "」的相簿共 " + filteredAlbums.length + " 本"
-          : "共 " + ALBUMS.length + " 本相簿・封面優先顯示學生活動照片・點相簿在 Drive 開啟資料夾";
+          : "共 " + ALBUMS.length + " 本相簿";
         document.getElementById("albumSection").style.display = filteredAlbums.length > 0 ? "" : "none";
 
         var albumBody = document.getElementById("albumBody");
